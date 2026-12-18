@@ -84,8 +84,7 @@ window.LB = window.LB || {};
     USERNAME: 'dimash.dev',
     HUD_SIZE: 25,
     HUD_MARGIN: 56,
-    HUD_COLOR: 'rgb(196,192,184)',
-    HUD_DIM: 'rgb(132,130,126)',
+    HUD_COLOR: 'rgb(247,197,56)',
     FONT_STACK: '"JetBrains Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",Menlo,"Courier New",monospace'
   };
 

@@ -79,7 +79,6 @@
       const data = this.image.data;
       const bg = C.BACKGROUND;
       const stride = this.tokenStride;
-      let letters = 0;
 
       for (let row = 0; row < rows; row++) {
         const y0 = row * ch;
@@ -97,9 +96,7 @@
           } else {
             const token = material[row * cols + col] * 3 + (light > 52 ? 1 : 0) + (light > 118 ? 1 : 0);
             const len = this.tokenLen[token];
-            const ci = this.tokens[token * stride + ((col + rowOffset) % len)];
-            glyph = this.atlas[ci];
-            if (ci !== this.blank) letters++;
+            glyph = this.atlas[this.tokens[token * stride + ((col + rowOffset) % len)]];
           }
           const maxY = Math.min(ch, H - y0), maxX = Math.min(cw, W - x0);
           for (let gy = 0; gy < maxY; gy++) {
@@ -120,27 +117,19 @@
         this.scene.intro.draw(this.image, W, H, frame.dots.flying, frame.dots.targets, frame.dots.tints);
       }
       this.ctx.putImageData(this.image, 0, 0);
-      this._drawHud(frame.angle, frame.bloom, letters);
+      this._drawHud();
       return frame;
     }
 
-    _drawHud(angle, bloom, letters) {
+    _drawHud() {
       const ctx = this.ctx;
       ctx.font = this.hudFont;
       ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = C.HUD_COLOR;
       const margin = Math.round(C.HUD_MARGIN * this.k);
       const line = Math.round(Math.max(11, Math.round(C.HUD_SIZE * this.k)) * 1.2 * 1.25);
-      const deg = U.pmod(angle, 360).toFixed(2).padStart(6, '0');
-      const lines = [
-        [C.USERNAME + '  \u00b7  baiterek, astana  \u00b7  97 m', C.HUD_COLOR],
-        ['rotation ' + deg + '\u00b0   glow ' + Math.round(bloom * 100).toString().padStart(3, ' ') + '%', C.HUD_DIM],
-        ['letters ' + letters.toLocaleString('en-US'), C.HUD_DIM]
-      ];
-      const top = this.height - margin - line * lines.length;
-      lines.forEach(([text, col], i) => {
-        ctx.fillStyle = col;
-        ctx.fillText(text, margin, top + i * line + line * 0.78);
-      });
+      const text = C.USERNAME + '  \u00b7  baiterek, astana  \u00b7  97 m';
+      ctx.fillText(text, margin, this.height - margin - line * 0.22);
     }
   }
 
