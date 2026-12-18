@@ -66,3 +66,5 @@ lattice has to stay open at the width of a character cell, or it reads as a soli
 The engine is shared with `../lily-bouquet-web`: `core.js` is the same file and
 `painter.js` differs only in its HUD line. `scene.js` drops that project's per-frame
 petal sweep and gains material emission, so the egg can light up.
+
+https://baiterek-three.vercel.app
